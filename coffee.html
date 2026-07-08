@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan — Coffee &amp; Craft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --espresso: #2B1B14;
+    --espresso-deep: #1A100C;
+    --cream: #F3E9D8;
+    --cream-soft: #EDE0CB;
+    --caramel: #C17817;
+    --copper: #B4622E;
+    --charcoal: #2B211C;
+    --line: rgba(43,27,20,0.15);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color: var(--espresso);
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color: var(--copper);
+    display:block;
+    margin-bottom:1rem;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 2rem;
+  }
+
+  /* Ring stain signature graphic */
+  .ring-stain{
+    position:absolute;
+    border-radius:50%;
+    border:1.5px solid var(--copper);
+    opacity:0.18;
+    pointer-events:none;
+  }
+
+  /* Nav */
+  nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(243,233,216,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:72px;
+  }
+  .logo-mark{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.15rem;
+    color: var(--espresso);
+  }
+  .logo-mark span{ color: var(--copper); }
+  .nav-links{ display:flex; gap:2.2rem; }
+  .nav-links a{
+    font-size:0.85rem;
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.03em;
+    color: var(--espresso);
+    opacity:0.75;
+    transition:opacity 0.2s;
+  }
+  .nav-links a:hover{ opacity:1; }
+
+  /* Hero */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:72px;
+    overflow:hidden;
+  }
+  .hero .ring-stain:nth-child(1){ width:420px; height:420px; top:-120px; right:-100px; }
+  .hero .ring-stain:nth-child(2){ width:220px; height:220px; bottom:40px; right:220px; border-color:var(--espresso); opacity:0.1;}
+
+  .hero-content{ position:relative; z-index:2; max-width:680px; }
+
+  .hero h1{
+    font-size:clamp(2.8rem, 6vw, 5rem);
+    line-height:1.02;
+    margin-bottom:1.4rem;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color: var(--copper);
+    font-weight:500;
+  }
+
+  .hero p.lede{
+    font-size:1.15rem;
+    max-width:480px;
+    color: rgba(43,27,20,0.75);
+    margin-bottom:2.2rem;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+    background: var(--espresso);
+    color: var(--cream);
+    padding:0.9rem 1.6rem;
+    border-radius:2px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.82rem;
+    letter-spacing:0.04em;
+    transition:background 0.25s, transform 0.25s;
+  }
+  .btn:hover{ background: var(--copper); transform:translateY(-2px); }
+
+  .steam{
+    position:absolute;
+    right:8%;
+    bottom:12%;
+    width:2px;
+    height:140px;
+  }
+  .steam span{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:2px;
+    height:100%;
+    background:linear-gradient(to top, var(--copper), transparent);
+    opacity:0.35;
+    border-radius:2px;
+    animation:rise 4s ease-in-out infinite;
+  }
+  .steam span:nth-child(2){ left:14px; animation-delay:1.3s; }
+  .steam span:nth-child(3){ left:-14px; animation-delay:2.6s; }
+  @keyframes rise{
+    0%{ transform:translateY(0) scaleY(1); opacity:0; }
+    20%{ opacity:0.4; }
+    100%{ transform:translateY(-120px) scaleY(1.4); opacity:0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .steam span{ animation:none; opacity:0.2; }
+  }
+
+  /* Section shell */
+  section{ position:relative; padding:7rem 0; }
+  .divider{
+    height:1px;
+    background: var(--line);
+    max-width:1100px;
+    margin:0 auto;
+  }
+
+  /* About */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap:4rem;
+    align-items:start;
+  }
+  .about-grid h2{ font-size:2.2rem; margin-bottom:1.2rem; }
+  .about-grid p{ color:rgba(43,27,20,0.8); margin-bottom:1rem; max-width:46ch; }
+  .about-stats{
+    display:flex;
+    flex-direction:column;
+    gap:1.6rem;
+    border-left:1px solid var(--line);
+    padding-left:2rem;
+  }
+  .about-stats .stat b{
+    font-family:'Fraunces', serif;
+    font-size:1.6rem;
+    color:var(--espresso);
+    display:block;
+  }
+  .about-stats .stat span{
+    font-size:0.85rem;
+    color:rgba(43,27,20,0.6);
+  }
+
+  /* Work */
+  .work-header{ margin-bottom:3rem; max-width:560px; }
+  .work-header h2{ font-size:2.2rem; margin-bottom:1rem; }
+  .work-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:2.2rem;
+  }
+  .work-card{
+    background: var(--cream-soft);
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+    transition:transform 0.3s, box-shadow 0.3s;
+  }
+  .work-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 40px rgba(43,27,20,0.15);
+  }
+  .work-card .img-wrap{
+    aspect-ratio:4/3;
+    overflow:hidden;
+    background:var(--espresso);
+  }
+  .work-card img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform 0.5s;
+  }
+  .work-card:hover img{ transform:scale(1.05); }
+  .work-card .card-body{ padding:1.5rem 1.6rem 1.8rem; }
+  .card-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--copper);
+  }
+  .work-card h3{ font-size:1.3rem; margin:0.5rem 0 0.5rem; }
+  .work-card p{ color:rgba(43,27,20,0.7); font-size:0.92rem; }
+
+  .work-grid.wide{ grid-template-columns:repeat(3, 1fr); }
+
+  /* Skills */
+  .skills-wrap{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2rem;
+  }
+  .skill-block{ border-top:1px solid var(--line); padding-top:1.4rem; }
+  .skill-block h3{ font-size:1.05rem; margin-bottom:0.7rem; }
+  .skill-block ul{ list-style:none; }
+  .skill-block li{
+    font-size:0.9rem;
+    color:rgba(43,27,20,0.75);
+    padding:0.3rem 0;
+    border-bottom:1px dashed var(--line);
+  }
+
+  /* Contact */
+  .contact{
+    background: var(--espresso);
+    color: var(--cream);
+    border-radius:6px;
+    padding:4rem;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact h2{
+    color:var(--cream);
+    font-size:2.4rem;
+    margin-bottom:1rem;
+  }
+  .contact p{
+    color:rgba(243,233,216,0.75);
+    max-width:480px;
+    margin:0 auto 2rem;
+  }
+  .contact .btn{
+    background:var(--cream);
+    color:var(--espresso);
+  }
+  .contact .btn:hover{ background:var(--caramel); color:var(--cream); }
+  .contact .ring-stain{ border-color:var(--cream); opacity:0.08; width:300px; height:300px; top:-80px; left:-60px; }
+
+  footer{
+    padding:2.5rem 0 3rem;
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:rgba(43,27,20,0.5);
+  }
+
+  @media (max-width: 800px){
+    .about-grid{ grid-template-columns:1fr; gap:2.5rem; }
+    .about-stats{ border-left:none; padding-left:0; flex-direction:row; flex-wrap:wrap; gap:1.5rem 2.5rem; }
+    .work-grid, .work-grid.wide{ grid-template-columns:1fr; }
+    .skills-wrap{ grid-template-columns:1fr; }
+    .nav-links{ display:none; }
+    .contact{ padding:2.6rem 1.6rem; }
+  }
+
+  ::selection{ background:var(--caramel); color:var(--cream); }
+
+  a.btn:focus-visible, a:focus-visible{
+    outline:2px solid var(--copper);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo-mark">Ryan<span>·</span>Coffee</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="ring-stain"></div>
+  <div class="ring-stain"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="eyebrow">Design Portfolio — Est. 2026</span>
+      <h1>Brewing brands<br>with <em>bean&nbsp;&amp;&nbsp;craft.</em></h1>
+      <p class="lede">I'm Ryan — a designer who treats every project like a good cup of coffee: sourced carefully, brewed with intention, and served with warmth.</p>
+      <a href="#work" class="btn">View the work ↓</a>
+    </div>
+  </div>
+  <div class="steam"><span></span><span></span><span></span></div>
+</section>
+
+<div class="divider"></div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <span class="eyebrow">About</span>
+        <h2>From first sketch<br>to final pour.</h2>
+        <p>My creative journey started with a love of small, tactile details — the kind you find in a well-pulled espresso or a hand-lettered sign above a café door. That instinct for warmth and craft now shapes every brand I design.</p>
+        <p>I design like I brew: patiently, with attention to origin and process, so the final result feels considered rather than rushed.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat"><b>04+</b><span>Years designing brand &amp; visual identity</span></div>
+        <div class="stat"><b>Elegant</b><span>Signature style — warm, restrained, tactile</span></div>
+        <div class="stat"><b>Bean to brand</b><span>Full-cycle process, from concept to final assets</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="work-header">
+      <span class="eyebrow">Featured Work</span>
+      <h2>A taste of recent projects.</h2>
+    </div>
+    <div class="work-grid wide">
+      <div class="work-card">
+        <div class="img-wrap">
+          <img src="https://design.canva.ai/H1Is5_5Y1ZVvtBb" alt="The World of Coffee — presentation cover slide" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Presentation</span>
+          <h3>The World of Coffee</h3>
+          <p>An elegant deck tracing coffee's journey from bean to cup — history, brewing methods, and popular drinks, told in warm brown and gold tones.</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="img-wrap">
+          <img src="https://design.canva.ai/sPirZTDE6_3H0Js" alt="Coffee poster design" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Poster</span>
+          <h3>The World of Coffee — Poster</h3>
+          <p>A single-image celebration of coffee culture, built around rich photography-style visuals and restrained, tasteful type.</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="img-wrap">
+          <img src="https://design.canva.ai/CifDWN78Pg51FE2" alt="Ryan's Coffee logo design" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Brand / Logo</span>
+          <h3>Ryan's Coffee</h3>
+          <p>A brand mark built on coffee-bean and steam motifs, paired with clean modern type — warm, confident, and easy to license across formats.</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="img-wrap">
+          <img src="https://design.canva.ai/CTYgjTDVhtqBDPl" alt="Pour-over coffee poster design" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Poster</span>
+          <h3>Morning Ritual</h3>
+          <p>A quieter, close-up companion piece to the first poster — a pour-over moment in warm morning light, built around a short, evocative headline.</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="img-wrap">
+          <img src="https://design.canva.ai/CVa7f_F1_FQHgv7" alt="Ryan's Coffee circular badge logo variant" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Brand / Logo</span>
+          <h3>Ryan's Coffee — Badge Mark</h3>
+          <p>A circular emblem variant with a hand-crafted, artisanal feel — built for stamps, packaging seals, and merchandise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="work-header">
+      <span class="eyebrow">Skills &amp; Tools</span>
+      <h2>What's in the cup.</h2>
+    </div>
+    <div class="skills-wrap">
+      <div class="skill-block">
+        <h3>Design &amp; Tools</h3>
+        <ul>
+          <li>Canva (advanced)</li>
+          <li>Adobe Illustrator</li>
+          <li>Figma</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <h3>Core Craft</h3>
+        <ul>
+          <li>Brand identity &amp; logo design</li>
+          <li>Presentation &amp; deck design</li>
+          <li>Print &amp; poster layout</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <h3>Specialization</h3>
+        <ul>
+          <li>Food &amp; beverage branding</li>
+          <li>Warm, editorial visual style</li>
+          <li>End-to-end brand systems</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div class="ring-stain"></div>
+      <span class="eyebrow" style="color:var(--caramel)">Let's Connect</span>
+      <h2>Got a brand that needs brewing?</h2>
+      <p>I'm always happy to talk through new projects, collaborations, or just coffee recommendations.</p>
+      <a href="mailto:hello@ryancoffee.design" class="btn">Say hello →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Ryan — Coffee &amp; Craft. Designed with care.
+</footer>
+
+</body>
+</html>
